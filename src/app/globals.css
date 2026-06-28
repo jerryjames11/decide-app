@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #FFF3E4;
+  --foreground: #2B1B0E;
+  --color-arcade-orange: #FF6B35;
+  --color-arcade-yellow: #FFC857;
+  --color-arcade-teal: #7AB8A8;
+  --color-arcade-cream: #FFF3E4;
+  --color-arcade-ink: #2B1B0E;
+  --color-arcade-muted: #8a7a64;
+  --color-arcade-red: #d92b2b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: 'Fredoka', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Nunito', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes pulse-mic {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 43, 43, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(217, 43, 43, 0); }
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pop {
+  animation: pop-in 0.3s ease;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop, .animate-fade-up {
+    animation: none;
+  }
+}
